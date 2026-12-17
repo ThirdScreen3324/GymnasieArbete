@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <link rel="stylesheet" href="css/style.css">
+    <title>{% block title %}Standard Titel{% endblock %}</title>
+</head>
+<body>
+    <header>[Header PLACEHOLDER]</header>
+
+    <main>
+        {% block content %}
+        <p>Standard innehåll om inget annat anges</p>
+        {% endblock %}
+    </main>
+
+    <footer>[Footer PLACEHOLDER]</footer>
+</body>
+</html>

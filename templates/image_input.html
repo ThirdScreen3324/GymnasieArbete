@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Input{% endblock %}
+
+{% block content %}
+    <h1 style="color:hotpink;">Gymnasie Arbete</h1>
+
+    <div>
+        <form action="" method="post" enctype="multipart/form-data">
+            <label for="image">Choose an image to upload (only png, jpg, webp):</label>
+            <input type="file" id="image" name="image" accept="image/png, image/jpeg image/webp" required>
+            <label for="image_name">Vad heter bilden?</label>
+            <input type="text" id="image_name" name="image_name" placeholder="Logo" required>
+            <label for="image_alt_text">Beskriv bilden:</label>
+            <input type="text" id="image_alt_text" name="image_alt_text" placeholder="Bild på xyz">
+            <input type="submit" value="Upload Image">
+        </form>
+    </div>
+{% endblock %}
