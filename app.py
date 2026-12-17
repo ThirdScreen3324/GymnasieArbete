@@ -10,7 +10,7 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///PLACEHOLDER.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config["UPLOAD_EXTENSIONS"] = [".jpg", ".png", ".webp"]
-app.config["UPLOAD_PATH"] = "instance/images"
+app.config["UPLOAD_PATH"] = "static/images"
 os.makedirs(app.config["UPLOAD_PATH"], exist_ok=True)
 db = SQLAlchemy(app)
 
@@ -63,11 +63,22 @@ class Images(Resource):
             return redirect(url_for('images'))
 
 
-api.add_resource(Images, "/images")
+api.add_resource(Images, "/images/add")
 
 
-@app.route('/images', methods=['GET', 'POST'])
-def home():
+@app.route('/images')
+def image():
+    all = Image.query.all()
+    html = ""
+
+    for image in all:
+        html += f"<img src='{image.file_path}' />"
+
+    return html
+
+
+@app.route('/images/add', methods=['GET', 'POST'])
+def add_image():
     return render_template('image_input.html')
 
 
